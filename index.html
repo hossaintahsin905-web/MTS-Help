@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTS HELP App</title>
+    <!-- Icons Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General Reset & Fonts --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Container Simulator --- */
+        .app-container {
+            width: 100%;
+            max-width: 414px; /* Mobile Width */
+            height: 850px;    /* Mobile Height */
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Colors --- */
+        :root {
+            --primary-orange: #F37022;
+            --text-dark: #333;
+            --gray-border: #ccc;
+        }
+
+        /* --- Utility Classes --- */
+        .hidden {
+            display: none !important;
+        }
+        
+        .full-screen {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= PAGE 1: SPLASH SCREEN ================= */
+        #page-splash {
+            background-color: var(--primary-orange);
+            justify-content: center;
+            align-items: center;
+        }
+        #page-splash h1 {
+            color: white;
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-bottom: 4px solid white;
+            padding-bottom: 10px;
+        }
+
+        /* ================= PAGE 2 & 3: AUTH PAGES ================= */
+        .auth-page {
+            padding: 40px 30px;
+            background: white;
+        }
+
+        .headset-icon {
+            text-align: right;
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .brand-title {
+            text-align: center;
+            color: var(--primary-orange);
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .brand-underline {
+            width: 150px;
+            height: 4px;
+            background-color: var(--primary-orange);
+            margin: 0 auto 50px auto;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--text-dark);
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .helper-text {
+            font-size: 12px;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .main-btn {
+            width: 100%;
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .bottom-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .bottom-link span {
+            font-weight: bold;
+            cursor: pointer;
+            color: #000;
+        }
+        
+        .dev-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-orange);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ================= PAGE 4: CONGRATULATIONS ================= */
+        #page-congrats {
+            background: white;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* Diamond Shape CSS */
+        .diamond-container {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .diamond {
+            width: 70px;
+            height: 70px;
+            border: 3px solid #C5A047; /* Gold color */
+            transform: rotate(45deg);
+            position: absolute;
+            background: transparent;
+        }
+        .d-left { left: 20px; }
+        .d-right { right: 20px; }
+        .d-center { top: -20px; z-index: 10; background: white; }
+
+        .congrats-text {
+            color: var(--primary-orange);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        /* ================= PAGE 5: DASHBOARD ================= */
+        #page-dashboard {
+            background-color: #F8F9FE;
+        }
+
+        /* Header */
+        .dash-header {
+            background-color: var(--primary-orange);
+            padding: 20px;
+            padding-top: 40px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            color: white;
+        }
+        .top-status {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .user-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ddd;
+            background-image: url('https://randomuser.me/api/portraits/men/32.jpg'); /* Placeholder Image */
+            background-size: cover;
+        }
+        .user-details h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .user-details p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+        }
+        .search-box input {
+            border: none;
+            flex: 1;
+            outline: none;
+            font-size: 16px;
+        }
+        .search-box i {
+            color: #6d7dfe;
+            font-size: 18px;
+        }
+
+        /* Categories */
+        .content-area {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px; /* Space for nav */
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .menu-item {
+            background: white;
+            padding: 15px 5px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .menu-item:active {
+            transform: scale(0.95);
+        }
+        .menu-item img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+        }
+        /* Using FontAwesome icons instead of images for simplicity */
+        .icon-box {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        /* Icon Colors */
+        .c-police { color: #F37022; }
+        .c-dentist { color: #F37022; }
+        .c-blood { color: #D32F2F; }
+        .c-hospital { color: #1976D2; }
+        .c-ambulance { color: #388E3C; }
+        .c-consult { color: #512DA8; }
+
+        .menu-item span {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: var(--primary-orange);
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            color: white;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .nav-item.active {
+            opacity: 1;
+        }
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .nav-item span {
+            font-size: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- PAGE 1: SPLASH SCREEN -->
+        <div id="page-splash" class="full-screen">
+            <h1>MTS HELP</h1>
+        </div>
+
+        <!-- PAGE 2: LOGIN -->
+        <div id="page-login" class="full-screen auth-page hidden">
+            <div class="headset-icon"><i class="fa-solid fa-headset"></i></div>
+            <h1 class="brand-title">MTS HELP</h1>
+            <div class="brand-underline"></div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" id="login-email" value="hello@reallygreatsite.com">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="login-pass" value="********">
+                    <i class="fa-regular fa-eye" onclick="togglePass('login-pass')"></i>
+                </div>
+                <div class="helper-text">Password must be at least 8 characters.</div>
+            </div>
+
+            <button class="main-btn" onclick="login()">Login</button>
+
+            <div class="bottom-link">
+                Don't Have an Account? <span onclick="goToPage('page-signup')">Sign Up</span>
+            </div>
+            <div class="bottom-link" style="margin-top: 20px;">1.2.0</div>
+            
+            <div class="dev-footer">Developed By Md Tahsin Hossain</div>
+        </div>
+
+        <!-- PAGE 3: SIGN UP -->
+        <div id="page-signup" class="full-screen auth-page hidden">
+            <div class="headset-icon"><i class="fa-solid fa-headset"></i></div>
+            <h1 class="brand-title">MTS HELP</h1>
+            <div class="brand-underline"></div>
+
+            <div class="input-group">
+                <label>User Name</label>
+                <div class="input-wrapper">
+                    <input type="text" value="Margarita Perez">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Your Email</label>
+                <div class="input-wrapper">
+                    <input type="email" value="hello@reallygreatsite.com">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Create a Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="su-pass" value="********">
+                    <i class="fa-regular fa-eye" onclick="togglePass('su-pass')"></i>
+                </div>
+                <div class="helper-text">Password must be at least 8 characters.</div>
+            </div>
+
+            <div class="input-group">
+                <label>Retype Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="su-repass" value="********">
+                    <i class="fa-regular fa-eye" onclick="togglePass('su-repass')"></i>
+                </div>
+                <div class="helper-text">Password must be at least 8 characters.</div>
+            </div>
+
+            <button class="main-btn" onclick="createAccount()">Create Account</button>
+
+            <div class="bottom-link">
+                Already Have an Account? <span onclick="goToPage('page-login')">Log In</span>
+            </div>
+
+            <div class="dev-footer">Developed By Md Tahsin Hossain</div>
+        </div>
+
+        <!-- PAGE 4: CONGRATULATIONS -->
+        <div id="page-congrats" class="full-screen hidden">
+            <div class="headset-icon" style="position: absolute; top: 30px; right: 30px;"><i class="fa-solid fa-headset"></i></div>
+            
+            <!-- Custom Geometric Icon -->
+            <div class="diamond-container">
+                <div class="diamond d-left"></div>
+                <div class="diamond d-right"></div>
+                <div class="diamond d-center"></div>
+            </div>
+
+            <h1 class="congrats-text">Congratulations</h1>
+
+            <button class="main-btn" onclick="goToDashboard()">Continue</button>
+        </div>
+
+        <!-- PAGE 5: DASHBOARD/HOME -->
+        <div id="page-dashboard" class="full-screen hidden">
+            
+            <div class="dash-header">
+                <div class="top-status">
+                    <span>07:00</span>
+                    <span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-signal"></i></span>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-img"></div>
+                    <div class="user-details">
+                        <h3>Dani Martinez</h3>
+                        <p>Mobile: 01632547674</p>
+                        <p>Blood: AB+</p>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <h3 class="section-title">Categories</h3>
+                <div class="grid-menu">
+                    <!-- Grid Item 1 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-user-shield icon-box c-police"></i>
+                        <span>Police</span>
+                    </div>
+                    <!-- Grid Item 2 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-tooth icon-box c-dentist"></i>
+                        <span>Dentist</span>
+                    </div>
+                    <!-- Grid Item 3 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-droplet icon-box c-blood"></i>
+                        <span>Blood Donate</span>
+                    </div>
+                    <!-- Grid Item 4 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-hospital icon-box c-hospital"></i>
+                        <span>Hospital</span>
+                    </div>
+                    <!-- Grid Item 5 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-truck-medical icon-box c-ambulance"></i>
+                        <span>Ambulance</span>
+                    </div>
+                    <!-- Grid Item 6 -->
+                    <div class="menu-item">
+                        <i class="fa-solid fa-user-doctor icon-box c-consult"></i>
+                        <span>Consultation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notice</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-comment"></i>
+                    <span>Chat</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+
+        // Load Splash Screen and Wait 6 seconds
+        window.onload = function() {
+            setTimeout(() => {
+                goToPage('page-login');
+            }, 6000); // 6000ms = 6 seconds
+        };
+
+        // Function to switch pages
+        function goToPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.full-screen');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show requested page
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        // Toggle Password Visibility
+        function togglePass(inputId) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+
+        // Action: Create Account
+        function createAccount() {
+            // In a real app, you would validate inputs here
+            goToPage('page-congrats');
+            
+            // Wait 6 seconds on Congratulations page then go to Dashboard
+            setTimeout(() => {
+                goToDashboard();
+            }, 6000);
+        }
+
+        // Action: Login (Directly to dashboard for demo)
+        function login() {
+            goToDashboard();
+        }
+
+        // Go to Dashboard
+        function goToDashboard() {
+            goToPage('page-dashboard');
+        }
+
+    </script>
+</body>
+</html>
